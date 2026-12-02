@@ -13,7 +13,7 @@ local menu = "wofi --conf $HOME/.config/wofi/config --style $HOME/.config/wofi/s
 local mainMod = "SUPER"
 
 -- Monitor
-hl.monitor({ output = "", mode = "2560x1440@120", position = "auto", scale = 1.33 })
+hl.monitor({ output = "", mode = "2560x1440@120", position = "auto", scale = 1.33, supports_hdr = -1, cm= "srgb" })
 
 -- Workspace rules
 hl.workspace_rule({ workspace = 1, persistent = true, monitor = "", default = true })
@@ -219,9 +219,15 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })  --
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("notify-send --icon=/usr/share/icons/Adwaita/symbolic/status/display-brightness-symbolic.svg --replace-id=999999 \"Brightness\" \"Current brightness: $($HOME/.config/hypr/scripts/brightness/brightness.sh up 2)\""), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("notify-send --icon=/usr/share/icons/Adwaita/symbolic/status/weather-clear-symbolic.svg --replace-id=999999 \"Brightness\" \"Current brightness: $($HOME/.config/hypr/scripts/brightness/brightness.sh down 2)\""), { locked = true, repeating = true })
 
+hl.bind(mainMod .. " + ALT + up", hl.dsp.exec_cmd("notify-send --icon=/usr/share/icons/Adwaita/symbolic/status/display-brightness-symbolic.svg --replace-id=999999 \"Brightness\" \"Current brightness: $($HOME/.config/hypr/scripts/brightness/brightness.sh up 2)\""), { locked = true, repeating = true })
+hl.bind(mainMod .. " + ALT + down", hl.dsp.exec_cmd("notify-send --icon=/usr/share/icons/Adwaita/symbolic/status/weather-clear-symbolic.svg --replace-id=999999 \"Brightness\" \"Current brightness: $($HOME/.config/hypr/scripts/brightness/brightness.sh down 2)\""), { locked = true, repeating = true })
+
 -- Blue light (TO-DO)
 hl.bind(mainMod .. " + XF86MonBrightnessUp", hl.dsp.exec_cmd("source $HOME/.config/hypr/scripts/blue-light/increase-blue-light.sh"), { locked = true, repeating = true })
 hl.bind(mainMod .. " + XF86MonBrightnessDown", hl.dsp.exec_cmd("source $HOME/.config/hypr/scripts/blue-light/decrease-blue-light.sh"), { locked = true, repeating = true })
+
+hl.bind(mainMod .. " + CTRL + ALT + up", hl.dsp.exec_cmd("source $HOME/.config/hypr/scripts/blue-light/increase-blue-light.sh"), { locked = true, repeating = true })
+hl.bind(mainMod .. " + CTRL + ALT + down", hl.dsp.exec_cmd("source $HOME/.config/hypr/scripts/blue-light/decrease-blue-light.sh"), { locked = true, repeating = true })
 
 -- Speaker volume
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 2 ; notify-send --icon=/usr/share/icons/Adwaita/symbolic/status/audio-volume-high-symbolic.svg --replace-id=999998 \"Speaker volume\" \"$(pamixer --get-volume-human)\""), { locked = true, repeating = true })
@@ -274,7 +280,7 @@ end)
 
 -- Screenshot
 hl.bind("Print", hl.dsp.exec_cmd("grim - | swappy -f -"), { locked = true })
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | swappy -f -"))
+hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | swappy -f -"))
 
 -- Toggle nwg-dock-hyprland
 --hl.bind(mainMod .. " + Super_L", hl.dsp.exec_cmd("nwg-dock-hyprland"))

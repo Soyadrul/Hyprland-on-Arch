@@ -73,7 +73,7 @@ ddc_raw_set() {
 # and accumulate against that; re-read the monitor only when the state is
 # missing or older than ddc_state_resync_after seconds. A per-bus flock
 # serializes concurrent runs (key repeat) so they cannot lose increments either.
-ddc_state_resync_after=15
+ddc_state_resync_after=4
 
 # A brightness change made with the monitor's own OSD/physical buttons is not
 # visible over DDC until a DDC transaction happens, and the first read(s) after
